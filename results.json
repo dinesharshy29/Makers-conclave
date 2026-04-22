@@ -1,0 +1,780 @@
+[
+  {
+    "task_id": "shadowsoc-easy-001",
+    "steps": [
+      {
+        "step": 1,
+        "action": {
+          "action_type": "check_ip_allocation",
+          "parameters": {
+            "ip": "185.234.72.19",
+            "hostname": ""
+          }
+        },
+        "observation_summary": "Returned 0 IP allocation records.",
+        "done": false
+      },
+      {
+        "step": 2,
+        "action": {
+          "action_type": "check_ip_allocation",
+          "parameters": {
+            "ip": "10.0.1.5",
+            "hostname": ""
+          }
+        },
+        "observation_summary": "Returned 0 IP allocation records.",
+        "done": false
+      },
+      {
+        "step": 3,
+        "action": {
+          "action_type": "query_network_logs",
+          "parameters": {
+            "ip": "185.234.72.19",
+            "limit": 50
+          }
+        },
+        "observation_summary": "Returned 4 network log entries.",
+        "done": false
+      },
+      {
+        "step": 4,
+        "action": {
+          "action_type": "query_service_accounts",
+          "parameters": {
+            "account_id": "deploy_svc"
+          }
+        },
+        "observation_summary": "Returned 1 service account records.",
+        "done": false
+      },
+      {
+        "step": 5,
+        "action": {
+          "action_type": "query_access_logs",
+          "parameters": {
+            "user_id": "deploy_svc",
+            "system": "srv-bastion-01"
+          }
+        },
+        "observation_summary": "Returned 0 access log entries.",
+        "done": false
+      },
+      {
+        "step": 6,
+        "action": {
+          "action_type": "check_hr_records",
+          "parameters": {
+            "user_id": "ops_team"
+          }
+        },
+        "observation_summary": "Returned 0 HR records.",
+        "done": false
+      },
+      {
+        "step": 7,
+        "action": {
+          "action_type": "query_vpn_logs",
+          "parameters": {
+            "user_id": "deploy_svc"
+          }
+        },
+        "observation_summary": "Returned 0 VPN log entries.",
+        "done": false
+      },
+      {
+        "step": 8,
+        "action": {
+          "action_type": "read_emails",
+          "parameters": {
+            "user_id": "deploy_svc",
+            "keyword": ""
+          }
+        },
+        "observation_summary": "Returned 0 email records.",
+        "done": false
+      },
+      {
+        "step": 9,
+        "action": {
+          "action_type": "read_emails",
+          "parameters": {
+            "user_id": "ops_team",
+            "keyword": ""
+          }
+        },
+        "observation_summary": "Returned 0 email records.",
+        "done": false
+      },
+      {
+        "step": 10,
+        "action": {
+          "action_type": "query_network_logs",
+          "parameters": {
+            "ip": "10.0.1.5",
+            "limit": 50
+          }
+        },
+        "observation_summary": "Returned 5 network log entries.",
+        "done": false
+      },
+      {
+        "step": 11,
+        "action": {
+          "action_type": "query_access_logs",
+          "parameters": {
+            "user_id": "",
+            "system": "srv-bastion-01"
+          }
+        },
+        "observation_summary": "Returned 0 access log entries.",
+        "done": false
+      },
+      {
+        "step": 12,
+        "action": {
+          "action_type": "check_hr_records",
+          "parameters": {
+            "user_id": "deploy_svc"
+          }
+        },
+        "observation_summary": "Returned 0 HR records.",
+        "done": false
+      },
+      {
+        "step": 13,
+        "action": {
+          "action_type": "submit_report",
+          "parameters": {
+            "malicious_actor": "185.234.72.19",
+            "attack_vector": "Brute-force SSH attack against bastion host srv-bastion-01 (10.0.1.5) - 847 failed login attempts followed by successful authentication as service account 'deploy_svc', then exfiltration of 2.3 GB of data to attacker-controlled IP on port 443",
+            "evidence_summary": "Network logs confirm: (1) 847 failed SSH auth attempts from 185.234.72.19 between 01:30-02:12 UTC, (2) Successful SSH login as deploy_svc at 02:14:01Z, (3) 2.3 GB outbound transfer from 10.0.1.5 to 185.234.72.19:443 at 02:16:44Z. The attacker IP is geolocated to Moscow, Russia. The compromised account 'deploy_svc' is a CI/CD service account owned by ops_team with access to production systems.",
+            "severity": "critical",
+            "recommended_actions": [
+              "Immediately disable the deploy_svc service account",
+              "Block IP 185.234.72.19 at firewall/IDS",
+              "Review and rotate all service account credentials",
+              "Investigate how service account credentials were vulnerable to brute force",
+              "Audit production systems accessed by deploy_svc for additional compromise",
+              "Implement rate limiting on SSH authentication"
+            ],
+            "confidence": 0.95
+          }
+        },
+        "observation_summary": "Report submitted. Investigation complete.\nScore: 0.853\nSummary: Correct actor identified | Evidence: 4/5 items | Raw: 0.850 | Normalized: 0.853",
+        "done": true
+      }
+    ],
+    "final_score": 0.8529,
+    "error": null
+  },
+  {
+    "task_id": "shadowsoc-easy-002",
+    "steps": [
+      {
+        "step": 1,
+        "action": {
+          "action_type": "check_ip_allocation",
+          "parameters": {
+            "ip": "10.0.6.18",
+            "hostname": "ws-dkim"
+          }
+        },
+        "observation_summary": "Returned 1 IP allocation records.",
+        "done": false
+      },
+      {
+        "step": 2,
+        "action": {
+          "action_type": "query_network_logs",
+          "parameters": {
+            "ip": "10.0.6.18",
+            "limit": 50
+          }
+        },
+        "observation_summary": "Returned 5 network log entries.",
+        "done": false
+      },
+      {
+        "step": 3,
+        "action": {
+          "action_type": "check_ip_allocation",
+          "parameters": {
+            "ip": "91.134.22.87",
+            "hostname": ""
+          }
+        },
+        "observation_summary": "Returned 0 IP allocation records.",
+        "done": false
+      },
+      {
+        "step": 4,
+        "action": {
+          "action_type": "check_hr_records",
+          "parameters": {
+            "user_id": "dkim"
+          }
+        },
+        "observation_summary": "Returned 1 HR records.",
+        "done": false
+      },
+      {
+        "step": 5,
+        "action": {
+          "action_type": "query_access_logs",
+          "parameters": {
+            "user_id": "dkim",
+            "system": ""
+          }
+        },
+        "observation_summary": "Returned 0 access log entries.",
+        "done": false
+      },
+      {
+        "step": 6,
+        "action": {
+          "action_type": "query_vpn_logs",
+          "parameters": {
+            "user_id": "dkim"
+          }
+        },
+        "observation_summary": "Returned 0 VPN log entries.",
+        "done": false
+      },
+      {
+        "step": 7,
+        "action": {
+          "action_type": "read_emails",
+          "parameters": {
+            "user_id": "dkim",
+            "keyword": ""
+          }
+        },
+        "observation_summary": "Returned 2 email records.",
+        "done": false
+      },
+      {
+        "step": 8,
+        "action": {
+          "action_type": "query_service_accounts",
+          "parameters": {
+            "account_id": "ws-dkim"
+          }
+        },
+        "observation_summary": "Returned 0 service account records.",
+        "done": false
+      },
+      {
+        "step": 9,
+        "action": {
+          "action_type": "check_ip_allocation",
+          "parameters": {
+            "ip": "",
+            "hostname": ""
+          }
+        },
+        "observation_summary": "Returned 0 IP allocation records.",
+        "done": false
+      },
+      {
+        "step": 10,
+        "action": {
+          "action_type": "submit_report",
+          "parameters": {
+            "malicious_actor": "External threat actor (malware via phishing) - C2 IP: 91.134.22.87 (Frankfurt, Germany)",
+            "attack_vector": "Phishing email with malicious attachment 'invoice.pdf.exe' delivered to dkim@acmecorp.com. User opened/executed the attachment, which established outbound connection to external C2 server (91.134.22.87:443) at 14:25:00Z. Malware then attempted lateral movement by scanning 47 internal hosts on ports 445 (SMB) and 3389 (RDP) between 14:26-14:30 UTC. All lateral movement attempts were blocked by microsegmentation rules.",
+            "evidence_summary": "1) Email log shows phishing email from 'accounting-noreply@quickbooks-invoices.net' with attachment 'invoice.pdf.exe' received at 14:18:00Z. 2) Network log shows outbound ALLOWED connection to 91.134.22.87:443 at 14:25:00Z with 4096 bytes transferred (malware C2 callback). 3) Network log shows 47 DENIED connection attempts from 10.0.6.18 to internal IPs on ports 445 and 3389 between 14:26-14:30 UTC (lateral movement). 4) IP allocation confirms 10.0.6.18 is ws-dkim assigned to Diana Kim (dkim) in Marketing. 5) HR records confirm dkim is active employee with no prior security concerns.",
+            "severity": "high",
+            "recommended_actions": [
+              "Block external IP 91.134.22.87 at firewall",
+              "Quarantine workstation ws-dkim for forensic analysis",
+              "Delete phishing email from mail server",
+              "Reset dkim's credentials as precaution",
+              "Educate user about phishing/malware threats",
+              "Review endpoint detection coverage on workstations"
+            ],
+            "confidence": 0.95
+          }
+        },
+        "observation_summary": "Report submitted. Investigation complete.\nScore: 0.676\nSummary: Incorrect actor identification | Evidence: 6/6 items | Raw: 0.550 | Normalized: 0.676",
+        "done": true
+      }
+    ],
+    "final_score": 0.6765,
+    "error": null
+  },
+  {
+    "task_id": "shadowsoc-medium-001",
+    "steps": [],
+    "final_score": 0.0,
+    "error": "[Errno 22] Invalid argument"
+  },
+  {
+    "task_id": "shadowsoc-medium-002",
+    "steps": [
+      {
+        "step": 1,
+        "action": {
+          "action_type": "check_hr_records",
+          "parameters": {
+            "user_id": "kpatel"
+          }
+        },
+        "observation_summary": "Returned 1 HR records.",
+        "done": false
+      },
+      {
+        "step": 2,
+        "action": {
+          "action_type": "query_network_logs",
+          "parameters": {
+            "ip": "",
+            "limit": 50
+          }
+        },
+        "observation_summary": "Returned 4 network log entries.",
+        "done": false
+      },
+      {
+        "step": 3,
+        "action": {
+          "action_type": "check_ip_allocation",
+          "parameters": {
+            "ip": "10.0.8.33",
+            "hostname": ""
+          }
+        },
+        "observation_summary": "Returned 0 IP allocation records.",
+        "done": false
+      },
+      {
+        "step": 4,
+        "action": {
+          "action_type": "check_ip_allocation",
+          "parameters": {
+            "ip": "10.0.8.40",
+            "hostname": ""
+          }
+        },
+        "observation_summary": "Returned 0 IP allocation records.",
+        "done": false
+      },
+      {
+        "step": 5,
+        "action": {
+          "action_type": "query_vpn_logs",
+          "parameters": {
+            "user_id": "kpatel"
+          }
+        },
+        "observation_summary": "Returned 0 VPN log entries.",
+        "done": false
+      },
+      {
+        "step": 6,
+        "action": {
+          "action_type": "query_access_logs",
+          "parameters": {
+            "user_id": "kpatel",
+            "system": ""
+          }
+        },
+        "observation_summary": "Returned 0 access log entries.",
+        "done": false
+      },
+      {
+        "step": 7,
+        "action": {
+          "action_type": "read_emails",
+          "parameters": {
+            "user_id": "kpatel",
+            "keyword": "resignation"
+          }
+        },
+        "observation_summary": "Returned 2 email records.",
+        "done": false
+      },
+      {
+        "step": 8,
+        "action": {
+          "action_type": "check_ip_allocation",
+          "parameters": {
+            "ip": "10.0.1.50",
+            "hostname": ""
+          }
+        },
+        "observation_summary": "Returned 0 IP allocation records.",
+        "done": false
+      },
+      {
+        "step": 9,
+        "action": {
+          "action_type": "read_emails",
+          "parameters": {
+            "keyword": "TechRival",
+            "user_id": "kpatel"
+          }
+        },
+        "observation_summary": "Returned 1 email records.",
+        "done": false
+      },
+      {
+        "step": 10,
+        "action": {
+          "action_type": "query_service_accounts",
+          "parameters": {
+            "account_id": "kpatel"
+          }
+        },
+        "observation_summary": "Returned 0 service account records.",
+        "done": false
+      },
+      {
+        "step": 11,
+        "action": {
+          "action_type": "check_ip_allocation",
+          "parameters": {
+            "hostname": "",
+            "ip": "10.0.8.33"
+          }
+        },
+        "observation_summary": "Returned 0 IP allocation records.",
+        "done": false
+      },
+      {
+        "step": 12,
+        "action": {
+          "action_type": "read_emails",
+          "parameters": {
+            "keyword": "repo",
+            "user_id": "kpatel"
+          }
+        },
+        "observation_summary": "Returned 0 email records.",
+        "done": false
+      },
+      {
+        "step": 13,
+        "action": {
+          "action_type": "read_emails",
+          "parameters": {
+            "keyword": "USB",
+            "user_id": "kpatel"
+          }
+        },
+        "observation_summary": "Returned 0 email records.",
+        "done": false
+      },
+      {
+        "step": 14,
+        "action": {
+          "action_type": "query_network_logs",
+          "parameters": {
+            "ip": "10.0.8.40",
+            "limit": 50
+          }
+        },
+        "observation_summary": "Returned 1 network log entries.",
+        "done": false
+      },
+      {
+        "step": 15,
+        "action": {
+          "action_type": "check_ip_allocation",
+          "parameters": {
+            "hostname": "kpatel-laptop",
+            "ip": ""
+          }
+        },
+        "observation_summary": "Returned 0 IP allocation records.",
+        "done": false
+      }
+    ],
+    "final_score": null,
+    "error": null
+  },
+  {
+    "task_id": "shadowsoc-hard-001",
+    "steps": [
+      {
+        "step": 1,
+        "action": {
+          "action_type": "query_network_logs",
+          "parameters": {
+            "ip": "10.0.4.22",
+            "limit": 50
+          }
+        },
+        "observation_summary": "Returned 3 network log entries.",
+        "done": false
+      },
+      {
+        "step": 2,
+        "action": {
+          "action_type": "check_ip_allocation",
+          "parameters": {
+            "ip": "10.0.4.22",
+            "hostname": null
+          }
+        },
+        "observation_summary": "Returned 0 IP allocation records.",
+        "done": false
+      },
+      {
+        "step": 3,
+        "action": {
+          "action_type": "query_service_accounts",
+          "parameters": {
+            "account_id": "data_analytics_svc"
+          }
+        },
+        "observation_summary": "Returned 1 service account records.",
+        "done": false
+      },
+      {
+        "step": 4,
+        "action": {
+          "action_type": "check_hr_records",
+          "parameters": {
+            "user_id": "twright"
+          }
+        },
+        "observation_summary": "Returned 1 HR records.",
+        "done": false
+      },
+      {
+        "step": 5,
+        "action": {
+          "action_type": "query_access_logs",
+          "parameters": {
+            "user_id": "data_analytics_svc",
+            "system": "ip-portfolio-db"
+          }
+        },
+        "observation_summary": "Returned 2 access log entries.",
+        "done": false
+      },
+      {
+        "step": 6,
+        "action": {
+          "action_type": "query_vpn_logs",
+          "parameters": {
+            "user_id": "aparker"
+          }
+        },
+        "observation_summary": "Returned 1 VPN log entries.",
+        "done": false
+      },
+      {
+        "step": 7,
+        "action": {
+          "action_type": "check_hr_records",
+          "parameters": {
+            "user_id": "aparker"
+          }
+        },
+        "observation_summary": "Returned 1 HR records.",
+        "done": false
+      },
+      {
+        "step": 8,
+        "action": {
+          "action_type": "check_ip_allocation",
+          "parameters": {
+            "ip": "10.0.7.10",
+            "hostname": null
+          }
+        },
+        "observation_summary": "Returned 0 IP allocation records.",
+        "done": false
+      },
+      {
+        "step": 9,
+        "action": {
+          "action_type": "read_emails",
+          "parameters": {
+            "user_id": "twright",
+            "keyword": "patent"
+          }
+        },
+        "observation_summary": "Returned 0 email records.",
+        "done": false
+      },
+      {
+        "step": 10,
+        "action": {
+          "action_type": "read_emails",
+          "parameters": {
+            "user_id": "twright",
+            "keyword": "promotion"
+          }
+        },
+        "observation_summary": "Returned 0 email records.",
+        "done": false
+      },
+      {
+        "step": 11,
+        "action": {
+          "action_type": "read_emails",
+          "parameters": {
+            "user_id": "twright",
+            "keyword": "vp"
+          }
+        },
+        "observation_summary": "Returned 1 email records.",
+        "done": false
+      },
+      {
+        "step": 12,
+        "action": {
+          "action_type": "query_network_logs",
+          "parameters": {
+            "ip": "10.0.7.10",
+            "limit": 50
+          }
+        },
+        "observation_summary": "Returned 3 network log entries.",
+        "done": false
+      },
+      {
+        "step": 13,
+        "action": {
+          "action_type": "query_access_logs",
+          "parameters": {
+            "user_id": "aparker",
+            "system": null
+          }
+        },
+        "observation_summary": "Returned 0 access log entries.",
+        "done": false
+      },
+      {
+        "step": 14,
+        "action": {
+          "action_type": "read_emails",
+          "parameters": {
+            "user_id": "aparker",
+            "keyword": "Tokyo"
+          }
+        },
+        "observation_summary": "Returned 1 email records.",
+        "done": false
+      },
+      {
+        "step": 15,
+        "action": {
+          "action_type": "query_vpn_logs",
+          "parameters": {
+            "user_id": "twright"
+          }
+        },
+        "observation_summary": "Returned 0 VPN log entries.",
+        "done": false
+      }
+    ],
+    "final_score": null,
+    "error": null
+  },
+  {
+    "task_id": "shadowsoc-hard-002",
+    "steps": [
+      {
+        "step": 1,
+        "action": {
+          "action_type": "query_service_accounts",
+          "parameters": {
+            "account_id": "paystream_integration"
+          }
+        },
+        "observation_summary": "Returned 1 service account records.",
+        "done": false
+      },
+      {
+        "step": 2,
+        "action": {
+          "action_type": "check_hr_records",
+          "parameters": {
+            "user_id": "mnguyen"
+          }
+        },
+        "observation_summary": "Returned 1 HR records.",
+        "done": false
+      },
+      {
+        "step": 3,
+        "action": {
+          "action_type": "query_access_logs",
+          "parameters": {
+            "user_id": "paystream_integration",
+            "system": "api-gateway"
+          }
+        },
+        "observation_summary": "Returned 0 access log entries.",
+        "done": false
+      },
+      {
+        "step": 4,
+        "action": {
+          "action_type": "query_network_logs",
+          "parameters": {
+            "ip": "",
+            "limit": 100
+          }
+        },
+        "observation_summary": "Returned 5 network log entries.",
+        "done": false
+      },
+      {
+        "step": 5,
+        "action": {
+          "action_type": "check_ip_allocation",
+          "parameters": {
+            "ip": "45.33.98.112",
+            "hostname": ""
+          }
+        },
+        "observation_summary": "Returned 0 IP allocation records.",
+        "done": false
+      },
+      {
+        "step": 6,
+        "action": {
+          "action_type": "check_ip_allocation",
+          "parameters": {
+            "ip": "198.51.100.10",
+            "hostname": ""
+          }
+        },
+        "observation_summary": "Returned 0 IP allocation records.",
+        "done": false
+      },
+      {
+        "step": 7,
+        "action": {
+          "action_type": "check_ip_allocation",
+          "parameters": {
+            "ip": "10.0.9.10",
+            "hostname": ""
+          }
+        },
+        "observation_summary": "Returned 0 IP allocation records.",
+        "done": false
+      },
+      {
+        "step": 8,
+        "action": {
+          "action_type": "read_emails",
+          "parameters": {
+            "user_id": "vsantos",
+            "keyword": "PayStream"
+          }
+        },
+        "observation_summary": "Returned 3 email records.",
+        "done": false
+      }
+    ],
+    "final_score": null,
+    "error": "Error code: 429 - {'status': 429, 'title': 'Too Many Requests'}"
+  }
+]

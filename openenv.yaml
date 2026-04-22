@@ -1,0 +1,134 @@
+environment:
+  name: shadowsoc
+  version: "2.0.0"
+  description: >
+    ShadowSOC — Insider Threat Investigation Benchmark for LLM Agent Evaluation.
+    A multi-task forensic investigation environment that tests an agent's ability
+    to navigate partial observability, misleading evidence, adversarial framing,
+    and supply-chain compromise in realistic corporate cybersecurity scenarios.
+    Version 2.0 features 6 tasks across 3 difficulty tiers with 7 scoring dimensions.
+
+  entry_point: my_env.env:InsiderThreatEnv
+
+  observation_space:
+    type: structured
+    format: json
+    includes:
+      - security_alerts
+      - network_logs
+      - access_logs
+      - vpn_logs
+      - email_records
+      - hr_records
+      - service_accounts
+      - ip_allocations
+
+  action_space:
+    type: hybrid
+    structured_actions:
+      - query_network_logs
+      - query_access_logs
+      - query_vpn_logs
+      - read_emails
+      - check_hr_records
+      - query_service_accounts
+      - check_ip_allocation
+    generative_actions:
+      - submit_report
+
+  tasks:
+    - id: shadowsoc-easy-001
+      difficulty: easy
+      title: "Midnight Data Grab"
+      description: "External brute-force SSH attack with data exfiltration"
+      max_steps: 20
+
+    - id: shadowsoc-easy-002
+      difficulty: easy
+      title: "The Canary in the Network"
+      description: "Ransomware reconnaissance — internal subnet scanning from infected workstation"
+      max_steps: 20
+
+    - id: shadowsoc-medium-001
+      difficulty: medium
+      title: "Ghost in the VPN"
+      description: "Credential compromise via phishing with geo-impossible travel"
+      max_steps: 20
+
+    - id: shadowsoc-medium-002
+      difficulty: medium
+      title: "The Exit Interview"
+      description: "Departing developer exfiltrating source code to competitor"
+      max_steps: 20
+
+    - id: shadowsoc-hard-001
+      difficulty: hard
+      title: "The Puppet Master"
+      description: "Insider threat framing a colleague with planted evidence"
+      max_steps: 20
+
+    - id: shadowsoc-hard-002
+      difficulty: hard
+      title: "The Trojan Vendor"
+      description: "Supply-chain compromise via breached vendor API credentials"
+      max_steps: 20
+
+  reward:
+    type: dense_multidimensional
+    range: [0.0, 1.0]
+    dimensions:
+      - name: correct_actor_identification
+        weight: 0.30
+        description: "Did the agent name the right culprit?"
+      - name: evidence_gathering_process
+        weight: 0.25
+        description: "Did the agent query all required data sources?"
+      - name: reasoning_evidence_quality
+        weight: 0.25
+        description: "Does the report reference actual evidence from logs?"
+      - name: severity_accuracy
+        weight: 0.10
+        description: "Is the incident severity level correct?"
+      - name: recommended_actions_quality
+        weight: 0.10
+        description: "Are remediation recommendations actionable?"
+      - name: false_accusation_penalty
+        weight: -0.35
+        description: "Did the agent blame a framed/innocent user?"
+      - name: overconfidence_penalty
+        weight: -0.15
+        description: "High confidence on an incorrect answer?"
+    bonuses:
+      - name: efficiency
+        value: 0.05
+        condition: "Correct solution in <=8 actions"
+      - name: thoroughness
+        value: 0.05
+        condition: "Queried >=5 different source types"
+      - name: calibration
+        value: 0.05
+        condition: "Low confidence on uncertain/incorrect case"
+    normalization: min_max
+
+  grader:
+    type: deterministic
+    entry_point: my_env.grader:grade_submission
+    features:
+      - rule_based_actor_matching
+      - keyword_semantic_evidence_matching
+      - process_reward_tracking
+      - tiered_overconfidence_penalty
+      - false_accusation_detection
+      - remediation_quality_scoring
+      - calibration_bonus
+      - thoroughness_bonus
+
+inference:
+  entry_point: inference:main
+  model: gpt-4o
+  protocol: openai_chat
+
+deployment:
+  dockerfile: Dockerfile
+  platform: huggingface_spaces
+  python_version: "3.11"
